@@ -1,49 +1,58 @@
-# paper-language · DSH 论文写作 skill
+# paper-language · academic writing skill
 
-给 [DeepSeek Harness](https://github.com/Dellop71)（DSH）用的论文写作 skill：把"你自己的语料怎么说"变成模型写论文时的可执行流程。
+[English](README.md) · [中文](README.zh.md) · [Español](README.es.md)
 
-配套插件：[dsh-paper-language](https://github.com/Dellop71/dsh-paper-language) —— 插件负责把规则**常驻注入系统提示**（每一轮都在），本 skill 负责长文写作任务里的**流程**（读规则 → 查语料 → 写 → lint）。
+An academic-writing skill for [DeepSeek Harness](https://github.com/Dellop71) (DSH): it turns "how your own corpus actually says it" into an executable workflow for the model.
 
-## 它解决什么
+Companion plugin: [dsh-paper-language](https://github.com/Dellop71/dsh-paper-language). The plugin **injects the rules into the system prompt on every turn**; this skill supplies the **workflow** for a long writing task (read rules → query corpus → draft → lint).
 
-DSH 默认的学术写作会滑向通用 AI 腔：`It is worth noting that…`、`plays a crucial role`、`值得注意的是`、`具有重要的理论意义和实践价值`。这些在你的目标期刊语料里是 **0 次**出现的。本 skill 用统计基线把表达拉回本领域作者的实际写法：
+## What it fixes
 
-| 指标 | 英文 | 中文 |
+Default academic writing drifts into generic AI register: `It is worth noting that…`, `plays a crucial role`, `值得注意的是`, `具有重要的理论意义和实践价值`. In the author's target-journal corpus these appear **zero times**. The skill pulls the prose back to how researchers in the field actually write, using measured baselines:
+
+| Metric | English | Chinese |
 |---|---|---|
-| 句长中位数 / p90 | 24 / 38 词 | 59 / 100 字 |
-| 高频判断词 | indicate, suggest, demonstrate | 表明(425), 说明(109), 结果表明(98) |
-| 高频转折 | In contrast, However, Compared with | 然而, 此外, 因此, 与…相比 |
+| Sentence length, median / p90 | 24 / 38 words | 59 / 100 characters |
+| Frequent claim verbs | indicate, suggest, demonstrate | 表明 (425), 说明 (109), 结果表明 (98) |
+| Frequent transitions | In contrast, However, Compared with | 然而, 此外, 因此, 与…相比 |
 
-## 安装
+## Three layers of rules
+
+1. **Lexical** — banned expressions (`delve`, `shed light on`, `值得注意的是`, `赋能`), each with its count in the corpus.
+2. **Mechanical** — sentence length, colon use, figure-citation placement, "significant" without a test.
+3. **Rhetorical** — structural signposting ("this unfolds along two lines", "divided into two branches") and antithesis ("measured by A, not by B"). Both appear **zero times** in 16,403 Chinese sentences; they are the constructions that read most like machine-written prose.
+
+## Install
 
 ```bash
-# 1) skill
+# 1) the skill
 cp -r paper-language ~/.dsh/skills/          # Windows: %USERPROFILE%\.dsh\skills\
 
-# 2) 配套插件（否则 skill 里的脚本路径不存在）
+# 2) the companion plugin (otherwise the script paths in the skill do not exist)
 git clone https://github.com/Dellop71/dsh-paper-language.git
 cd dsh-paper-language
-python scripts/build_corpus.py --sci "<英文PDF目录>" --zh "<中文PDF目录>"
-node scripts/install.mjs --check             # 体检
+python scripts/build_corpus.py --sci "<EN PDF dir>" --zh "<ZH PDF dir>"
+node scripts/install.mjs --check             # health check
 ```
 
-## 内容
+## Contents
 
-- `SKILL.md` —— 触发条件、三个固定动作、写作硬约束、输出约定
-- `manifest.yaml` —— DSH skill 清单
+- `SKILL.md` — English: trigger conditions, three fixed actions, hard constraints, output conventions
+- `SKILL.zh.md` — Chinese, same content
+- `manifest.yaml` — skill manifest
 
-规则全文、句式骨架、禁用表在插件的 `rules/` 下；语料检索与 lint 是插件的两个 CLI。
+The full rulebook, sentence frames and banned list live in the plugin's `rules/`; corpus search and lint are the plugin's two CLIs.
 
-## 用法
+## Usage
 
-装上之后不需要记命令，直接说"帮我写/改这段论文"，skill 会自己走流程。也可以显式：
+Once installed, no commands are needed — say "write/revise this section" and the skill runs the workflow. Explicit form:
 
 ```
-/paper-rules 结果          # 只看"结果"一节的句式骨架
+/paper-rules result          # sentence frames for the results section only
 /paper-corpus increased yield --fn result
 /paper-lint @draft.md
 ```
 
-## License
+## Licence
 
 MIT
