@@ -53,6 +53,20 @@ Once installed, no commands are needed — say "write/revise this section" and t
 /paper-lint @draft.md
 ```
 
+## Loading the Chinese version by default
+
+`SKILL.md` is the default entry point, so agents load the English text. To make the Chinese version the default, swap the filenames inside the skill folder:
+
+```bash
+cd ~/.dsh/skills/paper-language
+mv SKILL.md SKILL.en.md      # keep the English file under a new name
+mv SKILL.zh.md SKILL.md      # the Chinese file takes over the default entry
+```
+
+**Order matters.** Running `mv SKILL.zh.md SKILL.md` first overwrites the English file and it is gone. To delete the English version instead: `rm SKILL.md && mv SKILL.zh.md SKILL.md`.
+
+`manifest.yaml` needs no change — it declares name and description, not filenames.
+
 ## Licence
 
 MIT

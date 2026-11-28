@@ -53,6 +53,20 @@ Instalado, no hace falta recordar comandos: basta decir «escribe/reescribe esta
 /paper-lint @draft.md
 ```
 
+## Cargar la versión en chino por defecto
+
+`SKILL.md` es el punto de entrada por defecto, así que los agentes cargan el texto en inglés. Para que el chino sea el predeterminado, intercambie los nombres dentro de la carpeta del skill:
+
+```bash
+cd ~/.dsh/skills/paper-language
+mv SKILL.md SKILL.en.md      # conserva el inglés con otro nombre
+mv SKILL.zh.md SKILL.md      # el chino pasa a ser la entrada por defecto
+```
+
+**El orden importa.** Si ejecuta `mv SKILL.zh.md SKILL.md` primero, sobrescribe el archivo en inglés y lo pierde. Para eliminarlo: `rm SKILL.md && mv SKILL.zh.md SKILL.md`.
+
+`manifest.yaml` no cambia: declara nombre y descripción, no nombres de archivo.
+
 ## Licencia
 
 MIT

@@ -44,6 +44,20 @@ node scripts/install.mjs --check             # 体检
 /paper-lint @draft.md
 ```
 
+## 想默认加载中文版？
+
+`SKILL.md` 是默认入口，所以 agent 默认读到的是英文版。希望它直接读中文版，在 skill 目录里换个文件名就行：
+
+```bash
+cd ~/.dsh/skills/paper-language
+mv SKILL.md SKILL.en.md      # 先把英文版改名留档
+mv SKILL.zh.md SKILL.md      # 中文版接管默认入口
+```
+
+**顺序不能反**：先 `mv SKILL.zh.md SKILL.md` 会直接覆盖英文版，英文版就没了。想彻底删掉英文版，用 `rm SKILL.md && mv SKILL.zh.md SKILL.md`。
+
+`manifest.yaml` 不用改——它只声明 name 和 description，不绑定文件名。
+
 ## License
 
 MIT
