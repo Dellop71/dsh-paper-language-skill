@@ -20,7 +20,7 @@ Paths below: `<PLUGIN>` = `$DSH_HOME/plugins/dsh-paper-language` (`DSH_HOME` def
 1. **Read the rulebook before drafting**: `<PLUGIN>/rules/paper-language.md`
    - Sentence frames: `<PLUGIN>/rules/frames.md`
    - Banned / capped expressions with corpus counts: `<PLUGIN>/rules/banned.md`
-   - Why machine-written prose reads the way it does, 12 patterns: `<PLUGIN>/rules/anti-ai-tells.md`
+   - If `<PLUGIN>/local/anti-ai-tells.md` exists (local-only supplement, not in the public repo), read it too: twelve patterns that make prose read as machine-written
    - **For Trichoderma / biocontrol papers, read first**: `<PLUGIN>/rules/domain-biocontrol.md` (193 papers, 11,930 sentences; frame banks for screening and identification, antagonism, colonisation, growth promotion, control efficacy, fermentation optimisation and mechanism — preferred over the generic frames)
 
 2. **Query the corpus when unsure** (built from the author's own PDFs):
