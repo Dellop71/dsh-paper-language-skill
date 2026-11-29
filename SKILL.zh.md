@@ -21,6 +21,7 @@ description: "Write, revise, or polish academic manuscript prose (English or Chi
 1. **起草前读规则**：`<PLUGIN>/rules/paper-language.md`
    - 句式骨架：`<PLUGIN>/rules/frames.md`
    - 禁用/限用表（带语料次数）：`<PLUGIN>/rules/banned.md`
+   - AI 腔的十二个来源（为什么读起来像机器写的）：`<PLUGIN>/rules/anti-ai-tells.md`
    - **木霉 / 生防方向先读**：`<PLUGIN>/rules/domain-biocontrol.md`（193 篇专题语料，11 930 句；筛选鉴定、拮抗、定殖、促生、防效、发酵优化、机理各有成型句式，同一功能下优先于通用骨架）
 2. **拿不准就查语料**（语料由 `scripts/build_corpus.py` 从用户自己的 PDF 生成）：
    ```
@@ -37,18 +38,29 @@ description: "Write, revise, or polish academic manuscript prose (English or Chi
 
 ## 写作时的硬约束（摘要）
 
-1. 一句一主张，主语是被测对象，不是"研究/本文/我们"。
-2. 先数据后判断：对象 + 变化 + 幅度与单位 + 对照基准，再至多一句解释。
-3. 图表引用只放括号里（…（图1）），紧跟被支撑的陈述；不写"见图1""如图1所示""shown in Fig. 1"。
-4. 不用"就……而言／就……来说"；直接以该对象作主语。英文不用 as for / in terms of。
-5. 正文不用冒号（题注与版面字段除外）。
-6. 判断词按证据取最弱一档：demonstrate/show > indicate > suggest > imply > may be associated with；相关不写成因果。
-7. 转折词闭合集：However / Moreover / In addition / In contrast / Conversely / Therefore / Thus / Collectively；中文：然而 / 此外 / 同时 / 因此 / 综上。
-8. 每个 significant/显著 必须带检验与水平。
-9. 句长守线：英文中位数 24 词、超 45 词必拆；中文中位数 59 字、超 120 字必拆。
-10. 禁用"写作动作"与自我评价；不写防御性句子。
-11. 不表演结构、不做对举：不写"沿两条线索展开/分为两支/成效一侧…分配一侧/共享一个前提/第一…第二"，不写"不是X而是Y/不以A而以B/以A衡量不以B衡量/与其说…不如说"。只写成立的那个判断。
-12. 不改数字、单位、统计量、引用、图号、否定、因果强度、适用范围。
+**作者指定的八条（优先级最高）**
+
+1. 只防质疑、不推进论证的句子，删。判据：删掉这句，论证是否变弱？不变弱就删。
+2. 结论先行：一段的第一句就是结论，后面才是原因和例子。
+3. 不用「值得注意的是 / 需要强调的是 / 这并不意味着 / 不能简单地认为 / 综上所述」。
+4. 「可能 / 在一定程度上」换成具体条件，说不出条件就删。
+5. 不回应没人提出的反对意见；样本、时段、情境的边界只在讨论章末尾集中交代一次。
+6. 不新增事实、数据、文献；缺内容标 `[待补]`，不要自己填。
+7. 不用「不是……而是……」（含并非……而是），无例外。
+8. 正文不用冒号（：），题注与版面字段除外。
+
+**其余硬约束**
+
+9. 一句一主张，主语是被测对象，不是"研究/本文/我们"。
+10. 先数据后判断：对象 + 变化 + 幅度与单位 + 对照基准，再至多一句解释。
+11. 图表引用只放括号里（…（图1）），紧跟被支撑的陈述；不写"见图1""如图1所示""shown in Fig. 1"。
+12. 不用"就……而言／就……来说"；直接以该对象作主语。英文不用 as for / in terms of。
+13. 判断词按证据取最弱一档：demonstrate/show > indicate > suggest > imply > may be associated with；相关不写成因果。
+14. 转折词闭合集：However / Moreover / In addition / In contrast / Conversely / Therefore / Thus / Collectively；中文：然而 / 此外 / 同时 / 因此 / 综上。
+15. 每个 significant/显著 必须带检验与水平。
+16. 句长守线：英文中位数 24 词、超 45 词必拆；中文中位数 59 字、超 120 字必拆。
+17. 禁用"写作动作"与自我评价；不写防御性句子。
+18. 不表演结构：不写"沿两条线索展开/分为两支/成效一侧…分配一侧/共享一个前提/第一…第二"。
 
 ## 输出约定
 
