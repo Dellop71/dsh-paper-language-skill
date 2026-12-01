@@ -50,7 +50,7 @@ A3. Never use 值得注意的是 / 需要强调的是 / 这并不意味着 / 不
 A4. Replace hedges (可能 / 在一定程度上 / 某种程度上) with a concrete condition; if no condition can be stated, delete the hedge — and the sentence if it then collapses.
 A5. Do not answer objections nobody raised. Sample, period and context boundaries are stated once, at the end of the Discussion.
 A6. Add no new facts, data or citations. Mark missing content `[to supply]` and hand it back to the author.
-A7. Never use the "not X but Y" construction (不是……而是 / 并非……而是). No exceptions.
+A7. No antithesis. Not "not X but Y" (不是……而是 / 并非……而是), and not its variants: "no A, no B, what changed is C", "what really matters is", "looks like X, actually Y", "surface vs substance", "X is the real cause". Judge by meaning: two clauses saying what something is not, with the verdict last. No exceptions.
 A8. No colons in body prose (captions and front-matter fields excepted).
 A9. Avoid negation-as-defence: no "we do not / we cannot / not identified / not claimed" chains. State what the evidence shows.
 A10. Methods serve the argument: every method or indicator states which claim it supports; no procedural inventory.
