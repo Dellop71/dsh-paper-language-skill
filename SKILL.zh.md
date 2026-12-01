@@ -1,9 +1,12 @@
 ---
 name: paper-language
-description: "Write, revise, or polish academic manuscript prose (English or Chinese) so it matches the author's own SCI / Chinese-core corpus instead of generic AI style. Use for abstracts, introductions, methods, results, discussions, conclusions, reviewer responses, cover letters, and for auditing existing drafts for AI-ish phrasing, over-claiming, and Chinglish."
+description: 改论文、润色、降 AI 味、学术表达：中英文论文的写作与修改，覆盖摘要、引言、方法、结果、讨论、结论、审稿意见回复、cover letter；也用于清理 AI 腔（值得注意的是、不是…而是、结构提示语、否定式表述）。Use for writing, revising or polishing academic manuscript prose (Chinese or English), AI-style cleanup, reviewer responses, cover letters.
 ---
 
 # 论文语言契约（Paper Language Contract）
+
+> **什么时候用**：用户说「改论文 / 润色 / 这段太 AI 了 / 降重 / 审稿意见回复 / 摘要重写」，或直接贴论文正文让你改。
+> **When to use**: the user asks to revise or polish manuscript prose, remove AI-sounding phrasing, or answer reviewers.
 
 本 skill 与插件 `dsh-paper-language` 配套：插件负责把规则常驻注入系统提示，本文件负责在具体写作任务里给出可执行流程。
 
