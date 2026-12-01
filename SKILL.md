@@ -39,7 +39,7 @@ Paths below: `<PLUGIN>` = `$DSH_HOME/plugins/dsh-paper-language` (`DSH_HOME` def
 
 ## Hard constraints (summary)
 
-**Author-specified rules (highest priority)**
+**Author-specified rules (highest priority, ten)**
 
 A1. Delete any sentence whose only job is to pre-empt criticism. Test: remove it — does the argument get weaker? If not, cut it.
 A2. Conclusion first: the first sentence of a paragraph states the claim; reasons and examples follow.
@@ -49,6 +49,8 @@ A5. Do not answer objections nobody raised. Sample, period and context boundarie
 A6. Add no new facts, data or citations. Mark missing content `[to supply]` and hand it back to the author.
 A7. Never use the "not X but Y" construction (不是……而是 / 并非……而是). No exceptions.
 A8. No colons in body prose (captions and front-matter fields excepted).
+A9. Avoid negation-as-defence: no "we do not / we cannot / not identified / not claimed" chains. State what the evidence shows.
+A10. Methods serve the argument: every method or indicator states which claim it supports; no procedural inventory.
 
 **Other constraints**
 

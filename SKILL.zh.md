@@ -38,7 +38,7 @@ description: "Write, revise, or polish academic manuscript prose (English or Chi
 
 ## 写作时的硬约束（摘要）
 
-**作者指定的八条（优先级最高）**
+**作者指定的十条（优先级最高）**
 
 1. 只防质疑、不推进论证的句子，删。判据：删掉这句，论证是否变弱？不变弱就删。
 2. 结论先行：一段的第一句就是结论，后面才是原因和例子。
@@ -48,19 +48,21 @@ description: "Write, revise, or polish academic manuscript prose (English or Chi
 6. 不新增事实、数据、文献；缺内容标 `[待补]`，不要自己填。
 7. 不用「不是……而是……」（含并非……而是），无例外。
 8. 正文不用冒号（：），题注与版面字段除外。
+9. 少用「不作 / 不设 / 不能 / 不识别 / 不宣称」这类否定式表述，直接给结论和证据。
+10. 方法服务于论点：每个方法都要说明它支撑哪个判断，不做操作清单。
 
 **其余硬约束**
 
-9. 一句一主张，主语是被测对象，不是"研究/本文/我们"。
-10. 先数据后判断：对象 + 变化 + 幅度与单位 + 对照基准，再至多一句解释。
-11. 图表引用只放括号里（…（图1）），紧跟被支撑的陈述；不写"见图1""如图1所示""shown in Fig. 1"。
-12. 不用"就……而言／就……来说"；直接以该对象作主语。英文不用 as for / in terms of。
-13. 判断词按证据取最弱一档：demonstrate/show > indicate > suggest > imply > may be associated with；相关不写成因果。
-14. 转折词闭合集：However / Moreover / In addition / In contrast / Conversely / Therefore / Thus / Collectively；中文：然而 / 此外 / 同时 / 因此 / 综上。
-15. 每个 significant/显著 必须带检验与水平。
-16. 句长守线：英文中位数 24 词、超 45 词必拆；中文中位数 59 字、超 120 字必拆。
-17. 禁用"写作动作"与自我评价；不写防御性句子。
-18. 不表演结构：不写"沿两条线索展开/分为两支/成效一侧…分配一侧/共享一个前提/第一…第二"。
+11. 一句一主张，主语是被测对象，不是"研究/本文/我们"。
+12. 先数据后判断：对象 + 变化 + 幅度与单位 + 对照基准，再至多一句解释。
+13. 图表引用只放括号里（…（图1）），紧跟被支撑的陈述；不写"见图1""如图1所示""shown in Fig. 1"。
+14. 不用"就……而言／就……来说"；直接以该对象作主语。英文不用 as for / in terms of。
+15. 判断词按证据取最弱一档：demonstrate/show > indicate > suggest > imply > may be associated with；相关不写成因果。
+16. 转折词闭合集：However / Moreover / In addition / In contrast / Conversely / Therefore / Thus / Collectively；中文：然而 / 此外 / 同时 / 因此 / 综上。
+17. 每个 significant/显著 必须带检验与水平。
+18. 句长守线：英文中位数 24 词、超 45 词必拆；中文中位数 59 字、超 120 字必拆。
+19. 禁用"写作动作"与自我评价；不写防御性句子。
+20. 不表演结构：不写"沿两条线索展开/分为两支/成效一侧…分配一侧/共享一个前提/第一…第二"。
 
 ## 输出约定
 

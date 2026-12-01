@@ -1,5 +1,5 @@
 name: paper-language
-version: 1.5.0
+version: 1.6.0
 description: Paper language contract - write manuscript prose that matches the author's own corpus instead of generic AI style; three-layer rules, corpus search and a deterministic linter
 author: dsh-paper-language
 tags:
