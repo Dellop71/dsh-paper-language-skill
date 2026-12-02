@@ -42,7 +42,7 @@ Paths below: `<PLUGIN>` = `$DSH_HOME/plugins/dsh-paper-language` (`DSH_HOME` def
 
 ## Hard constraints (summary)
 
-**Author-specified rules (highest priority, ten)**
+**Author-specified rules (highest priority, eleven)**
 
 A1. Delete any sentence whose only job is to pre-empt criticism. Test: remove it — does the argument get weaker? If not, cut it.
 A2. Conclusion first: the first sentence of a paragraph states the claim; reasons and examples follow.
@@ -57,17 +57,18 @@ A10. Methods serve the argument: every method or indicator states which claim it
 
 **Other constraints**
 
-1. One claim per sentence — but the claim must carry a mechanism or evidence, not chop the content into short verdicts. The subject is the measured object or the mechanism under discussion, never "this study / this paper / we", and never an abstract noun such as "the two literatures" or "existing treatments".
-2. Data before interpretation: object + change + magnitude and unit + comparison base, then at most one calibrated interpretation.
-3. Figure and table citations belong in parentheses, attached to the statement they support: … (Fig. 1). Never "see Fig. 1", "as shown in Fig. 1", or "Fig. 1 shows".
-4. No "as for X" / "in terms of X" / "with respect to X" framing. Put the object in the subject position. (Chinese: no 就……而言.)
-5. Claim strength follows evidence: demonstrate/show > indicate > suggest > imply > may be associated with. Correlation is never written as causation or mechanism.
-6. Closed transition set: However / Moreover / In addition / In contrast / Conversely / Therefore / Thus / Collectively (Chinese: 然而 / 此外 / 同时 / 因此 / 综上 / 从而 / 进而). At most one contrastive opener per paragraph.
-7. Every significant / 显著 carries a test and a level (P<0.05, LSD, Duncan), otherwise write higher/lower.
-8. Sentence length: English 15–32 words (corpus median 24), split above 45; Chinese 35–80 characters (median 59), split above 120.
-9. No writing-about-writing, no self-praise, no defensive sentences. Limitations are stated as one fact.
-10. **Do not perform structure.** No "this unfolds along two lines", "divided into two branches", "on the output side… on the distribution side…", "both literatures share a premise", "first… second…", "the descriptive stage answers what happened". State the content directly; paragraph relations should emerge from the content.
-11. Do not alter numbers, units, statistics, citations, figure numbers, negation, causal strength or scope. To make a stronger claim, add evidence — do not swap the verb.
+12. One claim per sentence — but the claim must carry a mechanism or evidence, not chop the content into short verdicts. The subject is the measured object or the mechanism under discussion, never "this study / this paper / we", and never an abstract noun such as "the two literatures" or "existing treatments".
+13. Data before interpretation: object + change + magnitude and unit + comparison base, then at most one calibrated interpretation.
+14. Figure and table citations belong in parentheses, attached to the statement they support: … (Fig. 1). Never "see Fig. 1", "as shown in Fig. 1", or "Fig. 1 shows".
+15. No "as for X" / "in terms of X" / "with respect to X" framing. Put the object in the subject position. (Chinese: no 就……而言.)
+16. Claim strength follows evidence: demonstrate/show > indicate > suggest > imply > may be associated with. Correlation is never written as causation or mechanism.
+17. Closed transition set: However / Moreover / In addition / In contrast / Conversely / Therefore / Thus / Collectively (Chinese: 然而 / 此外 / 同时 / 因此 / 综上 / 从而 / 进而). At most one contrastive opener per paragraph.
+18. Every significant / 显著 carries a test and a level (P<0.05, LSD, Duncan), otherwise write higher/lower.
+19. Sentence length: English 15–32 words (corpus median 24), split above 45; Chinese 35–80 characters (median 59), split above 120.
+20. No writing-about-writing, no self-praise, no defensive sentences. Limitations are stated as one fact.
+21. **Do not perform structure.** No "this unfolds along two lines", "divided into two branches", "on the output side… on the distribution side…", "both literatures share a premise", "first… second…", "the descriptive stage answers what happened". State the content directly; paragraph relations should emerge from the content.
+22. No spaces in body text: 10.7℃ not 10.7 ℃, 63mm not 63 mm, pH8.3 not pH 8.3. Only figure/table captions and headings keep typesetting spaces.
+23. Do not alter numbers, units, statistics, citations, figure numbers, negation, causal strength or scope. To make a stronger claim, add evidence — do not swap the verb.
 
 ## Output conventions
 
