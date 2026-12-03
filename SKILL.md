@@ -71,6 +71,20 @@ A12. Indent body paragraphs 2 characters (paragraph setting, not typed spaces); 
 10. **Do not perform structure.** No "this unfolds along two lines", "divided into two branches", "on the output side… on the distribution side…", "both literatures share a premise", "first… second…", "the descriptive stage answers what happened". State the content directly; paragraph relations should emerge from the content.
 11. Do not alter numbers, units, statistics, citations, figure numbers, negation, causal strength or scope. To make a stronger claim, add evidence — do not swap the verb.
 
+## AI-favourite words (checked against the corpus)
+
+Corpus: 16,403 Chinese sentences + 3,199 English sentences. Rule: **if the corpus barely uses it, do not use it.**
+
+**Not banned** (real terms in this field; banning them damages good prose): 核心 246 hits (all substantive: core factor, core mechanism), 生态 745, 系统 734, 协同 514, 显著 4019 (a statistical term — just carry the test level).
+
+**Banned (0–5 hits)**: 换句话说, 不难发现, 赋能, 抓手, 闭环, 痛点, 底层逻辑, 颗粒度, 顶层设计, 颠覆, 对齐, 多模态, 生成式, 大模型, 数字化, 智能化, 范式, 无缝, 鲁棒, 负责任, 在某种程度上, 取决于具体情况, 需要综合考虑, 没有唯一答案, 因人而异, 总的来说.
+
+**Capped (7–20 hits, once per paragraph)**: 迭代, 升级, 与此同时, 助力, 场景, 维度, 落地, 可解释, 可信.
+
+**Paragraph scaffolding**: do not open with 首先, 其次, 再次, 最后, 总之 — state the claim; if enumeration is needed, keep it inside one sentence.
+
+**Banned in English (0–2 hits)**: delve, tapestry, testament, seamless, realm, navigate, leverage, landscape, holistic, nuanced, paradigm, underscore, pivotal, intricate, foster, multifaceted.
+
 ## Output conventions
 
 - Deliver usable prose, not a list of suggestions (unless only suggestions were asked for).
