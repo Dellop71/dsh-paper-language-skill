@@ -75,6 +75,22 @@ A16. No rhetorical devices: no simile (如同/犹如/仿佛), no tricolon (既�
 10. **Do not perform structure.** No "this unfolds along two lines", "divided into two branches", "on the output side… on the distribution side…", "both literatures share a premise", "first… second…", "the descriptive stage answers what happened". State the content directly; paragraph relations should emerge from the content.
 11. Do not alter numbers, units, statistics, citations, figure numbers, negation, causal strength or scope. To make a stronger claim, add evidence — do not swap the verb.
 
+## Style profile: your own results-heavy paper
+
+Volume `xiuzhi` (117 sentences from 修枝2-12.4.docx). Query it with `/paper-corpus "保留枝数" --fn result`.
+
+**Sentences**: median 48 characters, p90 106 — tighter than the general corpus (59 / 100). One fact per sentence: indicator + treatment + value + significance.
+
+**Dense with numbers**: `提高 12.8%`, `20—25 个/株`, `4.0m×5.0m`, `（P<0.05）`. A claim is almost always followed by a checkable quantity.
+
+**Treatment codes inline**: `BP, LP, MP, HP` as subject or object — not "the light-pruning group". Consistency matters more than the label.
+
+**Indicator as subject**: `枝量采用两套口径`, `可溶性固形物用手持糖度计测定`. Never "we measured…".
+
+**Avoid 本文**: nine instances were flagged in the source draft. Use the indicator or the action as subject.
+
+**Limits of this voice**: it is a results paper — only six interpretation sentences. Do not copy this density into a Discussion; that section needs mechanisms and dialogue with the literature.
+
 ## AI-favourite words (checked against the corpus)
 
 Corpus: 16,403 Chinese sentences + 3,199 English sentences. Rule: **if the corpus barely uses it, do not use it.**
