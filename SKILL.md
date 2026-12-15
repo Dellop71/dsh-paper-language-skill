@@ -1,6 +1,6 @@
 ---
 name: paper-language
-description: 改论文、润色、降 AI 味、学术表达：中英文论文的写作与修改，覆盖摘要、引言、方法、结果、讨论、结论、审稿意见回复、cover letter；也用于清理 AI 腔（值得注意的是、不是…而是、结构提示语、否定式表述）。Use for writing, revising or polishing academic manuscript prose (Chinese or English), AI-style cleanup, reviewer responses, cover letters.
+description: 改论文、润色、降 AI 味、学术表达：中英文论文的写作与修改，覆盖摘要、引言、方法、结果、讨论、结论、审稿意见回复、cover letter；也用于清理 AI 腔（值得注意的是、不是…而是、结构提示语、否定式表述、防御性写作）。Use for writing, revising or polishing academic manuscript prose (Chinese or English), AI-style cleanup, defensive-writing removal, reviewer responses, cover letters.
 ---
 
 # Paper Language Contract
@@ -18,97 +18,115 @@ Paths below: `<PLUGIN>` = `$DSH_HOME/plugins/dsh-paper-language` (`DSH_HOME` def
 - The user supplies a draft, a paragraph, or a response to reviewers and wants it to sound like their own writing.
 - The user asks how a sentence should be phrased for their field.
 
-## Three fixed actions
+## Four fixed actions
 
 1. **Read the rulebook before drafting**: `<PLUGIN>/rules/paper-language.md`
    - Sentence frames: `<PLUGIN>/rules/frames.md`
    - Banned / capped expressions with corpus counts: `<PLUGIN>/rules/banned.md`
    - If `<PLUGIN>/local/anti-ai-tells.md` exists (local-only supplement, not in the public repo), read it too: twelve patterns that make prose read as machine-written
-   - **For Trichoderma / biocontrol papers, read first**: `<PLUGIN>/rules/domain-biocontrol.md` (193 papers, 11,930 sentences; frame banks for screening and identification, antagonism, colonisation, growth promotion, control efficacy, fermentation optimisation and mechanism — preferred over the generic frames)
-
-2. **Query the corpus when unsure** (built from the author's own PDFs):
+   - **For Trichoderma / biocontrol papers, read first**: `<PLUGIN>/rules/domain-biocontrol.md` (193 papers, 11,930 sentences)
+2. **Defensive-writing sweep** (mandatory when polishing — see the next section). Go sentence by sentence and cut anything that only pre-empts criticism. This step cannot be skipped or done once.
+3. **Query the corpus when unsure** (built from the author's own PDFs):
    ```
    node "<PLUGIN>/scripts/corpus_search.mjs" "increased yield" --lang en --fn result
    node "<PLUGIN>/scripts/corpus_search.mjs" "微生物 群落" --lang zh
    ```
    Function tags: background / gap / objective / method / result / interpretation / comparison / limitation / conclusion.
    If the corpus is empty, build it: `python "<PLUGIN>/scripts/build_corpus.py" --sci <EN PDF dir> --zh <ZH PDF dir>`
-
-3. **Lint before delivering**:
+4. **Lint before delivering**:
    ```
    node "<PLUGIN>/scripts/lint.mjs" --file <draft> --lang auto
    ```
    HIGH must reach zero. Judge every MEDIUM and state in the reply why any is kept. Exit code 1 means HIGH findings remain.
 
+## Defensive-writing sweep (mandatory when polishing)
+
+**Definition**: a sentence whose job is to prevent criticism rather than to advance the argument. It carries no new information; it only shields the author.
+
+**Test (one line)**: remove the sentence — does the argument get weaker?
+- Yes → it carries argument. Keep.
+- No → it is defence. Delete.
+- Unsure → extract the factual content; if what remains is not a checkable fact, delete the whole sentence.
+
+### Twelve kinds of defensive sentence (check each)
+
+| # | Type | Typical markers | Fix |
+|---|---|---|---|
+| 1 | Frame markers | 需要说明的是 / 需要指出的是 / 应当指出 / 值得说明的是 / 需要补充的是 / 需要承认的是 / 客观地说 / 诚然 / 毋庸置疑 / 不可否认 / 显而易见 / 不言而喻 / 限于篇幅 | Drop the frame; state the fact |
+| 2 | Self-set rebuttal | 有人可能会认为 / 这一结论可能被质疑 / 并非没有争议 | Delete; do not raise objections nobody raised |
+| 3 | Concession–rebuttal | 虽然……但这并不影响 / 尽管……仍…… / 诚然……但…… | Delete the concession; state a limitation as one fact |
+| 4 | Negation-as-self-defence | 本文不宣称 / 不作……推断 / 不设…… / 不识别…… / 不涉及…… / 不予讨论 | State the claim's scope positively, or move the boundary to the end of the Discussion |
+| 5 | Paired negation set-up | 不……，也不…… / 没有 A，也没有 B，改变的是 C | Split into two sentences, one fact each |
+| 6 | Repeated boundary statements | 本研究仅…… / 受限于…… / 样本量有限 (in every paragraph) | State once (end of Discussion); delete the rest |
+| 7 | Conditional disclaimer | 在……条件下才成立 (a disclaimer, not a method condition) | Delete; method conditions belong in Methods |
+| 8 | Modesty clauses | 我们认为 / 初步结果表明 / 有待进一步验证 (in every paragraph) | Delete; claim strength follows evidence, not modesty |
+| 9 | Vague hedging | 在一定程度上 / 某种程度上 / 大体上 / 一般而言 | Replace with a concrete condition, or delete |
+| 10 | Apology before the point | 由于能力所限 / 受时间限制 / 才疏学浅 | Delete; the author's state is not content |
+| 11 | Explaining what you did not write | 限于篇幅，不再赘述 / 此处从略 | Delete; either write it or leave it out |
+| 12 | Emphasis on importance | 具有重要意义 / 不容忽视 / 值得关注 | Delete; significance comes from data, not adjectives |
+
+English markers to delete the same way:
+`it is worth noting` / `it should be noted` / `it is important to note` / `admittedly` / `to be fair` / `needless to say` / `it should be acknowledged` / `it must be admitted` / `one could argue` / `arguably` / `granted that` / `this is not to say` / `to be clear`
+
+### Three treatments
+
+1. **Delete** — the argument survives without it. Most defensive sentences end here.
+2. **Turn into a fact** — if the sentence carries information (sample scope, for instance), state it plainly and strip the shell.
+   - ✗ `需要说明的是，本研究样本量有限。`
+   - ✓ `本研究纳入 3 个区组共 45 株。`
+3. **Consolidate** — real boundaries (sample, period, context) are stated once at the end of the Discussion, not in every paragraph.
+
+### Never add defensive sentences while polishing
+
+Polishing must not **add** any of types 1–12. The common failure is adding them in the name of rigour:
+
+- ✗ `需要说明的是，上述结果仍需进一步验证。`
+- ✗ `虽然本研究存在一定局限，但这并不影响主要结论。`
+- ✗ `需要指出的是，本文的样本量相对较小。`
+
+### Report when delivering
+
+At the end of the reply, list:
+- how many defensive sentences were removed
+- at least three examples (original → treatment)
+- if a defensive sentence was kept, what argument it carries
+
 ## Hard constraints (summary)
 
-**Author-specified rules (highest priority, fourteen)**
+**Author-specified rules (highest priority)**
 
 A1. Delete any sentence whose only job is to pre-empt criticism. Test: remove it — does the argument get weaker? If not, cut it.
 A2. Conclusion first: the first sentence of a paragraph states the claim; reasons and examples follow.
 A3. Never use 值得注意的是 / 需要强调的是 / 这并不意味着 / 不能简单地认为 / 综上所述 (or "it is worth noting", "it should be noted", "this is not to say", "to be clear").
-A4. Replace hedges (可能 / 在一定程度上 / 某种程度上) with a concrete condition; if no condition can be stated, delete the hedge — and the sentence if it then collapses.
+A4. Replace hedges (可能 / 在一定程度上 / 某种程度上) with a concrete condition; if no condition can be stated, delete.
 A5. Do not answer objections nobody raised. Sample, period and context boundaries are stated once, at the end of the Discussion.
-A6. Add no new facts, data or citations. Mark missing content `[to supply]` and hand it back to the author.
-A7. No antithesis. Not "not X but Y" (不是……而是 / 并非……而是), and not its variants: "no A, no B, what changed is C", "what really matters is", "looks like X, actually Y", "surface vs substance", "X is the real cause". Judge by meaning: two clauses saying what something is not, with the verdict last. No exceptions.
+A6. Add no new facts, data or citations. Mark missing content `[to supply]`.
+A7. No antithesis: not "not X but Y", and not its variants ("no A, no B, what changed is C", "what really matters is", "looks like X, actually Y", "surface vs substance"). Judge by meaning. No exceptions.
 A8. No colons in body prose (captions and front-matter fields excepted).
-A9. Avoid negation-as-defence: no "we do not / we cannot / not identified / not claimed" chains. State what the evidence shows.
-A10. Methods serve the argument: every method or indicator states which claim it supports; no procedural inventory.
-A11. No spaces in body text: 10.7℃ not 10.7 ℃, 63mm not 63 mm, pH8.3 not pH 8.3. Only figure/table captions and headings keep typesetting spaces.
-A12. Indent body paragraphs 2 characters (paragraph setting, not typed spaces); figures, tables and captions are not indented; figure/table names use Word's Insert Caption (SEQ field), never typed manually.
-A13. Vary the method frame: never open a sentence with "用 X" / "由 X 量化". Use 采用 X 法 or make the indicator the subject. Four lines of the same frame read as an inventory, not an argument.
-A14. No rhetorical questions in body text: no sentence ending in 能否 / 如何 / 是否, no question marks, no self-answered questions. Headings are noun phrases.
-A15. No paired negation: never "not A, and not B either" (不…，也不…). Split into two sentences, each stating one fact.
-A16. No rhetorical devices: no simile (如同/犹如/仿佛), no tricolon (既…又…还…), no personification, no hyperbole. State facts; do not describe.
+A9. Avoid negation-as-defence (不作 / 不设 / 不能 / 不识别). State what the evidence shows.
+A10. Methods serve the argument: every method states which claim it supports; no procedural inventory.
+A11. No spaces in body text: 10.7℃ not 10.7 ℃, 63mm not 63 mm, pH8.3 not pH 8.3. Only captions and headings keep typesetting spaces.
+A12. Indent body paragraphs 2 characters (paragraph setting, not typed spaces); figures, tables and captions are not indented; figure/table names use Word's Insert Caption (SEQ field).
 
 **Other constraints**
 
-1. One claim per sentence — but the claim must carry a mechanism or evidence, not chop the content into short verdicts. The subject is the measured object or the mechanism under discussion, never "this study / this paper / we", and never an abstract noun such as "the two literatures" or "existing treatments".
-2. Data before interpretation: object + change + magnitude and unit + comparison base, then at most one calibrated interpretation.
-3. Figure and table citations belong in parentheses, attached to the statement they support: … (Fig. 1). Never "see Fig. 1", "as shown in Fig. 1", or "Fig. 1 shows".
-4. No "as for X" / "in terms of X" / "with respect to X" framing. Put the object in the subject position. (Chinese: no 就……而言.)
-5. Claim strength follows evidence: demonstrate/show > indicate > suggest > imply > may be associated with. Correlation is never written as causation or mechanism.
-6. Closed transition set: However / Moreover / In addition / In contrast / Conversely / Therefore / Thus / Collectively (Chinese: 然而 / 此外 / 同时 / 因此 / 综上 / 从而 / 进而). At most one contrastive opener per paragraph.
-7. Every significant / 显著 carries a test and a level (P<0.05, LSD, Duncan), otherwise write higher/lower.
-8. Sentence length: English 15–32 words (corpus median 24), split above 45; Chinese 35–80 characters (median 59), split above 120.
-9. No writing-about-writing, no self-praise, no defensive sentences. Limitations are stated as one fact.
-10. **Do not perform structure.** No "this unfolds along two lines", "divided into two branches", "on the output side… on the distribution side…", "both literatures share a premise", "first… second…", "the descriptive stage answers what happened". State the content directly; paragraph relations should emerge from the content.
-11. Do not alter numbers, units, statistics, citations, figure numbers, negation, causal strength or scope. To make a stronger claim, add evidence — do not swap the verb.
-
-## Style profile: your own results-heavy paper
-
-Volume `xiuzhi` (117 sentences from 修枝2-12.4.docx). Query it with `/paper-corpus "保留枝数" --fn result`.
-
-**Sentences**: median 48 characters, p90 106 — tighter than the general corpus (59 / 100). One fact per sentence: indicator + treatment + value + significance.
-
-**Dense with numbers**: `提高 12.8%`, `20—25 个/株`, `4.0m×5.0m`, `（P<0.05）`. A claim is almost always followed by a checkable quantity.
-
-**Treatment codes inline**: `BP, LP, MP, HP` as subject or object — not "the light-pruning group". Consistency matters more than the label.
-
-**Indicator as subject**: `枝量采用两套口径`, `可溶性固形物用手持糖度计测定`. Never "we measured…".
-
-**Avoid 本文**: nine instances were flagged in the source draft. Use the indicator or the action as subject.
-
-**Limits of this voice**: it is a results paper — only six interpretation sentences. Do not copy this density into a Discussion; that section needs mechanisms and dialogue with the literature.
-
-## AI-favourite words (checked against the corpus)
-
-Corpus: 16,403 Chinese sentences + 3,199 English sentences. Rule: **if the corpus barely uses it, do not use it.**
-
-**Not banned** (real terms in this field; banning them damages good prose): 核心 246 hits (all substantive: core factor, core mechanism), 生态 745, 系统 734, 协同 514, 显著 4019 (a statistical term — just carry the test level).
-
-**Banned (0–5 hits)**: 换句话说, 不难发现, 赋能, 抓手, 闭环, 痛点, 底层逻辑, 颗粒度, 顶层设计, 颠覆, 对齐, 多模态, 生成式, 大模型, 数字化, 智能化, 范式, 无缝, 鲁棒, 负责任, 在某种程度上, 取决于具体情况, 需要综合考虑, 没有唯一答案, 因人而异, 总的来说.
-
-**Capped (7–20 hits, once per paragraph)**: 迭代, 升级, 与此同时, 助力, 场景, 维度, 落地, 可解释, 可信.
-
-**Paragraph scaffolding**: do not open with 首先, 其次, 再次, 最后, 总之 — state the claim; if enumeration is needed, keep it inside one sentence.
-
-**Banned in English (0–2 hits)**: delve, tapestry, testament, seamless, realm, navigate, leverage, landscape, holistic, nuanced, paradigm, underscore, pivotal, intricate, foster, multifaceted.
+13. One claim per sentence — but the claim must carry a mechanism or evidence, not chop the content into short verdicts. The subject is the measured object or the mechanism, never "this study / this paper / we".
+14. Data before interpretation: object + change + magnitude and unit + comparison base, then at most one calibrated interpretation.
+15. Figure and table citations belong in parentheses, attached to the statement they support: … (Fig. 1). Never "see Fig. 1", "as shown in Fig. 1", or "Fig. 1 shows".
+16. No "as for X" / "in terms of X" framing. Put the object in the subject position.
+17. Claim strength follows evidence: demonstrate/show > indicate > suggest > imply > may be associated with. Correlation is never written as causation.
+18. Closed transition set: However / Moreover / In addition / In contrast / Conversely / Therefore / Thus / Collectively. At most one contrastive opener per paragraph.
+19. Every significant / 显著 carries a test and a level (P<0.05, LSD, Duncan), otherwise write higher/lower.
+20. Sentence length: English 15–32 words (median 24), split above 45; Chinese 35–80 characters (median 59), split above 120.
+21. No writing-about-writing, no self-praise, no defensive sentences. Limitations are stated as one fact.
+22. **Do not perform structure.** No "this unfolds along two lines", "divided into two branches", "first… second…". State the content directly.
+23. Do not alter numbers, units, statistics, citations, figure numbers, negation, causal strength or scope. To make a stronger claim, add evidence — do not swap the verb.
 
 ## Output conventions
 
 - Deliver usable prose, not a list of suggestions (unless only suggestions were asked for).
 - Rewriting is CUT → PRUNE → RECAST → SPLIT, never synonym substitution.
+- **The first cut is always the defensive sweep**; list the removed sentences at the end of the reply.
 - If a sentence must break a rule (journal requires passive voice, or the author has fixed wording), say why in one line at the end.
 - Never weaken or strengthen the scientific claim for style. If a stronger claim is needed, ask for evidence first.
 
